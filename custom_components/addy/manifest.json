@@ -1,0 +1,10 @@
+{
+  "domain": "addy",
+  "name": "Addy.io",
+  "codeowners": ["@SSCHRE"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/SSCHRE/addy-io-home-assistant",
+  "iot_class": "cloud_polling",
+  "version": "0.1.1"
+}
