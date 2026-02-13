@@ -11,7 +11,7 @@ Manual installation:
 3. Look for "Addy" and install
 4. Restart Home Assistant
 5. Add integration in Devices & services
-6. Enter valid API key, which can be requested [here](https://https://app.addy.io/settings/api)
+6. Enter valid API key, which can be requested [here](https://app.addy.io/settings/api)
 
 ## Features
 * Available aliases
