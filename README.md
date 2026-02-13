@@ -16,11 +16,11 @@ Manual installation:
 ## Features
 * Get all available aliases
 
-<!-- # Example
+# Example
 <details>
-  <summary>Images</summary>
-  <img src=""/>
-</details> -->
+  <summary>Examples of what you could make:</summary>
+  <img src="https://i.ibb.co/Rp68wRZM/image.png"/>
+</details>
 
 # NOTE
 * This is an early barebones version. More features to be added in the future
