@@ -8,6 +8,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 _LOGGER = logging.getLogger(__name__)
 UPDATE_INTERVAL = timedelta(minutes=5)
 
+
 class AddyDataCoordinator(DataUpdateCoordinator):
     def __init__(self, hass, api_key, api_url):
         super().__init__(
@@ -25,19 +26,33 @@ class AddyDataCoordinator(DataUpdateCoordinator):
         headers = {"Authorization": f"Bearer {self.api_key}"}
         timeout = aiohttp.ClientTimeout(total=10)
 
-        try:
-            async with session.get(self.api_url, headers=headers, timeout=timeout) as resp:
-                resp.raise_for_status()
-                data = await resp.json()
+        all_aliases = []
+        page = 1
+        page_size = 50
 
-                # If the response has "data" key, treat it as valid
-                if isinstance(data, dict) and "data" in data:
-                    return data
+        while True:
+            params = {
+                "page[number]": str(page),
+                "page[size]": str(page_size),
+            }
 
-                # Otherwise, just return old data
-                _LOGGER.warning("Unexpected Addy API response: %s, keeping old data", data)
+            try:
+                async with session.get(self.api_url, headers=headers, params=params, timeout=timeout) as resp:
+                    resp.raise_for_status()
+                    data = await resp.json()
+            except (aiohttp.ClientError, asyncio.TimeoutError) as err:
+                _LOGGER.warning(
+                    "Addy API request failed on page %s: %s, keeping old data", page, err
+                )
                 return self.data
 
-        except (aiohttp.ClientError, asyncio.TimeoutError) as err:
-            _LOGGER.warning("Addy API request failed: %s, keeping old data", err)
-            return self.data
+            all_aliases.extend(data.get("data", []))
+
+            links = data.get("links", {})
+            if not links.get("next"):
+                break
+
+            page += 1
+            await asyncio.sleep(0.3)
+
+        return {"data": all_aliases, "meta": {"total": len(all_aliases)}}

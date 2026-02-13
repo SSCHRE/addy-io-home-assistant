@@ -28,7 +28,5 @@ class AddyAliasesSensor(SensorEntity):
 
         return {
             "emails": emails,
-            "total": meta.get("total"),
-            "per_page": meta.get("per_page"),
-            "current_page": meta.get("current_page"),
+            "total_aliases": meta.get("total")
         }

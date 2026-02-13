@@ -4,7 +4,7 @@ from .coordinator import AddyDataCoordinator
 from .const import CONF_API_KEY
 
 _LOGGER = logging.getLogger(__name__)
-ALIASES_API_URL = "https://app.addy.io/api/v1/aliases?page[size]=50"
+ALIASES_API_URL = "https://app.addy.io/api/v1/aliases"
 
 async def async_setup_entry(hass, config_entry, async_add_entities):
     api_key = config_entry.data[CONF_API_KEY]
