@@ -14,7 +14,7 @@ Manual installation:
 6. Enter valid API key, which can be requested [here](https://app.addy.io/settings/api)
 
 ## Features
-* Available aliases
+* Get all available aliases
 
 <!-- # Example
 <details>
