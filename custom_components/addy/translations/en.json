@@ -1,0 +1,17 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Addy.io",
+        "description": "Connect your Addy.io account, you have to create a new API key/token. Get your API key [here](https://app.addy.io/settings/api).",
+        "data": {
+          "api_key": "Enter your Addy.io API key."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid API key",
+      "cannot_connect": "Cannot connect to Addy.io"
+    }
+  }
+}
